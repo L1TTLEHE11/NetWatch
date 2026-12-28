@@ -314,15 +314,16 @@ fun UpdateTile(vm: NetVm) {
 
 /* ============================ язык ============================ */
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LanguageTile() {
     val ctx = LocalContext.current
     val chosen = remember { Lang.chosen(ctx) }
     Tile {
         T(tr(R.string.lang_title), Cp.yellow, 12.sp, bold = true)
-        Row(Modifier.padding(top = 6.dp)) {
+        FlowRow(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             // названия языков — каждое на своём языке, чтобы их узнал любой пользователь
-            listOf("" to tr(R.string.lang_system), "en" to "English", "ru" to "Русский").forEach { (tag, name) ->  // i18n-ignore
+            listOf("" to tr(R.string.lang_system), "en" to "English", "ru" to "Русский", "zh-CN" to "简体中文").forEach { (tag, name) ->  // i18n-ignore
                 Chip(name, chosen == tag) { if (chosen != tag) (ctx as? android.app.Activity)?.let { Lang.set(it, tag) } }
             }
         }

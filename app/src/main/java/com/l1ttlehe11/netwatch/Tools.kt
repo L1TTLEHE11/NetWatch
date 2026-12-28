@@ -64,12 +64,12 @@ object PortInfo {
 
     /** "22,80,443", "1-1024", "popular" → список портов. */
     /** «популярные» — на любом из языков (настройка могла сохраниться до смены языка). */
-    fun isPopular(spec: String): Boolean { val s = spec.trim().lowercase(); return s.isEmpty() || s.startsWith("pop") || s.startsWith("поп") }  // i18n-ignore
+    fun isPopular(spec: String): Boolean { val s = spec.trim().lowercase(); return s.isEmpty() || s.startsWith("pop") || s.startsWith("поп") || s.startsWith("常用") }  // i18n-ignore
 
     fun parse(spec: String): List<Int> {
         val s = spec.trim().lowercase()
         // «популярные» могли сохраниться на любом языке
-        if (s.isEmpty() || s.startsWith("pop") || s.startsWith("поп") || s.startsWith(tr(R.string.pop))) return popular  // i18n-ignore
+        if (isPopular(spec) || s.startsWith(tr(R.string.pop))) return popular  // i18n-ignore
         val out = sortedSetOf<Int>()
         for (part in s.split(',', ' ', ';').filter { it.isNotBlank() }) {
             val r = part.split('-')
