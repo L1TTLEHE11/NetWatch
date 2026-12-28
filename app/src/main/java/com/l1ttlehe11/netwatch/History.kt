@@ -172,12 +172,19 @@ object History {
 
     fun dayLabel(t: Long, now: Long = System.currentTimeMillis()): String {
         val c = Calendar.getInstance().apply { timeInMillis = now }
+        val nowYear = c.get(Calendar.YEAR)
         val d = Calendar.getInstance().apply { timeInMillis = t }
         fun same(a: Calendar, b: Calendar) = a.get(Calendar.YEAR) == b.get(Calendar.YEAR) && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR)
         if (same(c, d)) return tr(R.string.today)
         c.add(Calendar.DAY_OF_YEAR, -1)
         if (same(c, d)) return tr(R.string.yesterday)
-        return SimpleDateFormat(if (d.get(Calendar.YEAR) == Calendar.getInstance().get(Calendar.YEAR)) "d MMMM, EEEE" else "d MMMM yyyy", Lang.locale).format(Date(t))
+        val sameYear = d.get(Calendar.YEAR) == nowYear
+        val pattern = if (Lang.locale.language == "zh") {
+            if (sameYear) "M月d日 EEEE" else "yyyy年M月d日"
+        } else {
+            if (sameYear) "d MMMM, EEEE" else "d MMMM yyyy"
+        }
+        return SimpleDateFormat(pattern, Lang.locale).format(Date(t))
     }
 
     fun speedCsv(items: List<HItem>): String {
